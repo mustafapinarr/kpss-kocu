@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>KPSS Ortaöğretim Koçu</title>
+<meta name="description" content="2026 KPSS Ortaöğretim sınavı için kişisel çalışma programı ve geri sayım.">
+<meta name="theme-color" content="#080c18">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="KPSS Koçu">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="icon" href="assets/icons/icon-192.png">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<div class="wrap">
+
+  <!-- ============ BUGÜN ============ -->
+  <section class="page on" id="p-bugun">
+    <div class="hero">
+      <div class="lbl">2026 KPSS Ortaöğretim</div>
+      <div class="dt" id="exam-date"></div>
+      <div class="cd" id="countdown">
+        <div><b>–</b><span>gün</span></div>
+        <div><b>–</b><span>saat</span></div>
+        <div><b>–</b><span>dakika</span></div>
+        <div><b>–</b><span>saniye</span></div>
+      </div>
+      <div class="konu" id="konu-countdown"></div>
+    </div>
+
+    <div id="uyari-alani"></div>
+
+    <div class="card" id="bugun-ozet"></div>
+    <div class="card" id="bugun-gorevler"></div>
+    <div class="card" id="tekrar-borc"></div>
+    <div class="card" id="ilerleme-ozet"></div>
+  </section>
+
+  <!-- ============ PLAN ============ -->
+  <section class="page" id="p-plan">
+    <div class="card tight">
+      <div class="card-h"><h3>Yol haritası</h3><span class="pill acc" id="plan-pill"></span></div>
+      <div class="sub" id="plan-ozet"></div>
+    </div>
+    <div class="card" id="faz-ozet"></div>
+    <div id="plan-liste"></div>
+    <div class="card" id="deneme-fazi"></div>
+    <div class="card" id="taktikler"></div>
+  </section>
+
+  <!-- ============ DERSLER ============ -->
+  <section class="page" id="p-dersler">
+    <div class="card">
+      <div class="card-h"><h3>Ders bazlı ilerleme</h3></div>
+      <div id="ders-ozet"></div>
+    </div>
+    <div id="ders-liste"></div>
+  </section>
+
+  <!-- ============ DENEME ============ -->
+  <section class="page" id="p-deneme">
+    <div class="card" id="puan-ozet"></div>
+    <div class="card">
+      <div class="card-h"><h3>Yeni deneme gir</h3></div>
+      <label class="fld"><span>Tarih</span><input type="date" id="dn-date"></label>
+      <label class="fld"><span>Deneme türü</span>
+        <select id="dn-type">
+          <option value="tam">Tam deneme (120 soru)</option>
+          <option value="brans">Branş / konu denemesi</option>
+        </select>
+      </label>
+      <div class="netgrid" id="dn-grid"></div>
+      <div class="hr"></div>
+      <div id="dn-sonuc" class="stat-row"></div>
+      <div style="height:12px"></div>
+      <label class="fld"><span>Not (opsiyonel)</span><input id="dn-note" placeholder="Zaman yetmedi, paragrafta yavaşladım..."></label>
+      <button class="btn pri full" id="dn-save">Denemeyi kaydet</button>
+    </div>
+    <div class="card" id="deneme-grafik"></div>
+    <div class="card" id="deneme-liste"></div>
+    <div class="card" id="hata-defteri"></div>
+  </section>
+
+  <!-- ============ AYARLAR ============ -->
+  <section class="page" id="p-ayarlar">
+    <div class="card">
+      <div class="card-h"><h3>Çalışma ayarları</h3></div>
+      <label class="fld"><span>Günlük çalışma süresi (dakika)</span>
+        <input type="number" id="cf-daily" min="60" max="720" step="15"></label>
+      <label class="fld"><span>Tekrar + güncel bilgiler için ayrılan pay (dakika)</span>
+        <input type="number" id="cf-reserve" min="0" max="180" step="5"></label>
+      <label class="fld"><span>Video izleme hızı</span>
+        <select id="cf-speed">
+          <option value="1">1x — normal</option>
+          <option value="1.25">1.25x</option>
+          <option value="1.5">1.5x</option>
+          <option value="1.75">1.75x</option>
+        </select></label>
+      <label class="fld"><span>Soru çözme oranı (video süresinin katı)</span>
+        <select id="cf-ratio">
+          <option value="0.6">0.6x — az soru</option>
+          <option value="0.8">0.8x — dengeli (önerilen)</option>
+          <option value="1">1x — bol soru</option>
+          <option value="1.2">1.2x — soru ağırlıklı</option>
+        </select></label>
+      <label class="fld"><span>Haftalık izin / deneme günü</span>
+        <select id="cf-rest">
+          <option value="0">Pazar</option><option value="6">Cumartesi</option>
+          <option value="5">Cuma</option><option value="1">Pazartesi</option>
+          <option value="7">Yok (7 gün konu)</option>
+        </select></label>
+      <label class="fld"><span>Konuların bitmesi gereken tarih</span>
+        <input type="date" id="cf-konubitis"></label>
+      <button class="btn pri full" id="cf-save">Ayarları kaydet ve programı yeniden hesapla</button>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h3>Nereden devam ediyoruz?</h3></div>
+      <div class="sub" style="margin-bottom:10px">Playlist'te kaçıncı videoda olduğunuzu buradan hızlıca ayarlayabilirsiniz. Öncesindeki tüm videolar izlenmiş sayılır.</div>
+      <div id="cf-ilerleme"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h3>Yedekleme</h3></div>
+      <div class="sub" style="margin-bottom:10px">Tüm ilerleme telefonun tarayıcısında saklanır. Telefon değişikliğinde veya tarayıcı temizliğinde kaybolmaması için ara ara yedek al.</div>
+      <div class="btn-row">
+        <button class="btn" id="bk-export">Yedek dosyası indir</button>
+        <button class="btn" id="bk-import">Yedekten geri yükle</button>
+        <input type="file" id="bk-file" accept=".json" hidden>
+      </div>
+      <div class="hr"></div>
+      <button class="btn dang full" id="bk-reset">Tüm verileri sıfırla</button>
+    </div>
+
+    <div class="card" id="kaynak-bilgi"></div>
+  </section>
+
+</div>
+
+<nav class="tabbar" id="tabbar">
+  <button data-tab="bugun" class="on">
+    <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Bugün</button>
+  <button data-tab="plan">
+    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18M8 15h3"/></svg>Plan</button>
+  <button data-tab="dersler">
+    <svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v18H6a2 2 0 01-2-2z"/><path d="M9 7h7M9 11h7"/></svg>Dersler</button>
+  <button data-tab="deneme">
+    <svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V4M16 19v-7M22 19H2"/></svg>Deneme</button>
+  <button data-tab="ayarlar">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Ayarlar</button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/scheduler.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

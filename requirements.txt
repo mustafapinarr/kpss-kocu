@@ -1,0 +1,8 @@
+# Sadece gelistirme/veri guncelleme icin gerekli. Uygulamanin kendisi
+# tarayicida hicbir bagimlilik olmadan calisir.
+#   kurulum:  python -m pip install -r requirements.txt
+
+yt-dlp>=2026.7.4        # playlist video sureleri ve basliklarini cekmek icin
+Pillow>=11.0            # uygulama ikonlarini uretmek icin
+esprima>=4.0.1          # JS sozdizimi kontrolu (tools/jscheck.py)
+py-mini-racer>=0.6.0    # program motoru ve arayuz testleri (tools/test_*.py)

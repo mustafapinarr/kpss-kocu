@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# gelistirme sirasinda uretilen gecici dosyalar
+_shots/
+_debug.html
+_shot*.png
+kpss-yedek-*.json
+
+.DS_Store
+Thumbs.db
