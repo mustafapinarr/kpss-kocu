@@ -7,14 +7,14 @@ kullandigi tek veri dosyasini uretir.
 import json
 import pathlib
 import re
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "data" / "playlists.json"
 OUT = ROOT / "assets" / "js" / "data.js"
 
-EXAM_DATE = "2026-10-25"
-KONU_BITIS = "2026-10-05"
+EXAM_DATE = date(2028, 10, 22)  # ÖSYM takvimi açıklanana kadar tahmini hedef
+KONU_BITIS = EXAM_DATE - timedelta(days=20)
 
 AUTHORS = [
     "Mehmet Bilge YILDIZ",
@@ -224,11 +224,9 @@ def main() -> None:
 
     data = {
         "meta": {
-            "examDate": EXAM_DATE,
-            "konuBitis": KONU_BITIS,
-            "examName": "2026 KPSS Ortaöğretim",
-            "basvuru": {"start": "2026-08-27", "end": "2026-09-08", "gec": "2026-09-15"},
-            "sonuc": "2026-11-19",
+            "examDate": EXAM_DATE.isoformat(),
+            "konuBitis": KONU_BITIS.isoformat(),
+            "examName": f"{EXAM_DATE.year} KPSS Ortaöğretim",
             "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         },
         "scoring": {

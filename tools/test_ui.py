@@ -87,6 +87,7 @@ def main() -> int:
     ctx.eval(SHIM)
     for name in ("data.js", "store.js", "scheduler.js"):
         ctx.eval((JS / name).read_text(encoding="utf-8"))
+    ctx.eval("Dates.today = () => Dates.add(Store.data.meta.examDate, -89);")
     try:
         ctx.eval((JS / "app.js").read_text(encoding="utf-8"))
     except Exception as e:  # noqa: BLE001
@@ -110,7 +111,7 @@ def main() -> int:
         "#faz-ozet": ["hafta", "Takvim"],
         "#plan-liste": ["hafta"],
         "#deneme-fazi": ["TAM DENEME", "deneme + full tekrar"],
-        "#taktikler": ["80+ için taktikler", "4 yanlış 1 doğruyu siler", "27 Ağustos"],
+        "#taktikler": ["80+ için taktikler", "4 yanlış 1 doğruyu siler", "ÖSYM sınav takvimini"],
         "#ders-ozet": ["Türkçe"],
         "#ders-liste": ["Türkçe", "Matematik", "Vatandaşlık", "s:tarih"],
         "#puan-ozet": ["Puan durumu", "hedef net karnesi".capitalize()[:5]],
@@ -120,7 +121,7 @@ def main() -> int:
         "#dn-grid": ["Doğru", "Yanlış", "Net"],
         "#dn-sonuc": ["GY net", "tahmini P94"],
         "#cf-ilerleme": ["video izlendi"],
-        "#kaynak-bilgi": ["Başvuru", "Soru dağılımı"],
+        "#kaynak-bilgi": ["Tahmini sınav tarihi", "22 Ekim 2028", "Başvuru", "Soru dağılımı"],
     }
 
     fail = 0
