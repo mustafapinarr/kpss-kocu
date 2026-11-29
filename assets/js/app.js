@@ -61,7 +61,7 @@ function tickCountdown() {
   $$('#countdown b').forEach((b, i) => { b.textContent = vals[i]; });
 
   $('#exam-date').textContent =
-    `${Dates.fmtLong(cfg.examDate)} · saat ${cfg.examTime || '10:15'}`;
+    `Tahmini · ${Dates.fmtLong(cfg.examDate)} · saat ${cfg.examTime || '10:15'}`;
 
   const kb = Dates.diff(TODAY, cfg.konuBitis);
   const box = $('#konu-countdown');
@@ -372,8 +372,7 @@ function taktiklerHtml() {
       haftada bir yeniden çözülür. Aynı hatayı ikinci kez yapmamak, yeni konu öğrenmekten daha hızlı puan getirir.</li>
     <li><b>Denemeyi sınav gibi çöz.</b> 120 soru, 130 dakika, tek oturuş, telefon başka odada.
       Parça parça çözülen deneme, zaman yönetimini ölçmediği için işe yaramaz.</li>
-    <li><b>Başvuruyu kaçırma:</b> 27 Ağustos – 8 Eylül 2026 (geç başvuru 15-16 Eylül).
-      Bu tarihler dışında sınava girmek mümkün değil.</li>
+    <li>Başvuru tarihleri için ÖSYM sınav takvimini takip et.</li>
     <li><b>Hedef net karnesi (${h.puan.toFixed(0)} puan):</b>
       Türkçe ${h.nets.turkce}, Matematik ${h.nets.matematik}, Tarih ${h.nets.tarih},
       Coğrafya ${h.nets.cografya}, Vatandaşlık ${h.nets.vatandaslik}, Güncel ${h.nets.guncel}
@@ -596,10 +595,8 @@ function renderAyarlar() {
   const d = Store.data.meta;
   $('#kaynak-bilgi').innerHTML = `<div class="card-h"><h3>Kaynaklar ve tarihler</h3></div>
     <ul class="tips">
-      <li>Sınav: <b>${Dates.fmtLong(d.examDate)}</b>, saat ${c.examTime}</li>
-      <li>Başvuru: <b>${Dates.fmt(d.basvuru.start)} – ${Dates.fmt(d.basvuru.end)} 2026</b>
-        (geç başvuru ${Dates.fmt(d.basvuru.gec)})</li>
-      <li>Sonuç: ${Dates.fmtLong(d.sonuc)}</li>
+      <li>Tahmini sınav tarihi ve saati: <b>${Dates.fmtLong(c.examDate)} · ${c.examTime}</b></li>
+      <li>Başvuru ve sonuç tarihleri henüz açıklanmadı.</li>
       <li>Soru dağılımı: Türkçe 30, Matematik 30, Tarih 27, Coğrafya 18, Vatandaşlık 9, Güncel 6
         — toplam 120 soru / 130 dakika</li>
       ${Store.data.subjects.map((s) => `<li>${esc(s.name)}: ${esc(s.author)} ·

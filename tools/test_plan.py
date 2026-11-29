@@ -3,6 +3,7 @@
 import json
 import pathlib
 import sys
+from datetime import date, timedelta
 
 from py_mini_racer import MiniRacer
 
@@ -53,7 +54,7 @@ function report() {
   });
 
   return {
-    stats: plan.stats,
+    stats: plan.stats, konuBitis: Store.config.konuBitis,
     konuGun: plan.days.filter(function (d) { return d.kind === 'konu'; }).length,
     denemeGun: plan.days.filter(function (d) { return d.kind === 'deneme'; }).length,
     scheduled: sched, remaining: rem, duplicates: dup, lastDay: lastDay,
@@ -81,6 +82,8 @@ def run(extra_js: str = "") -> dict:
     ctx.eval(PRELUDE)
     for name in ("data.js", "store.js", "scheduler.js"):
         ctx.eval((JS / name).read_text(encoding="utf-8"))
+    # Aynı hazırlık dönemini takvim gününden bağımsız olarak test et.
+    ctx.eval("Dates.today = () => Dates.add(Store.data.meta.examDate, -89);")
     if extra_js:
         ctx.eval(extra_js)
     return json.loads(ctx.eval(HARNESS))
@@ -140,7 +143,7 @@ for t in r["tablo"]:
     check(abs(t["hesap"] - t["beklenen"]) < 0.02,
           f"Puan formulu: GY {t['gy']} / GK {t['gk']} -> {t['hesap']:.3f} "
           f"(ÖSYM tablosu {t['beklenen']})")
-check(r["lastDay"]["turkce"] >= "2026-09-25",
+check(date.fromisoformat(r["lastDay"]["turkce"]) >= date.fromisoformat(r["konuBitis"]) - timedelta(days=10),
       f"Türkçe programin sonuna kadar yayiliyor (son: {r['lastDay']['turkce']})")
 
 print("\n=== SENARYO: gunluk sure 200 dk'ya dusurulurse ===")

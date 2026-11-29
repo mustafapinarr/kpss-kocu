@@ -1,15 +1,9 @@
 // Bu dosya tools/build_plan.py tarafindan uretilir. Elle duzenlemeyin.
 window.KPSS_DATA = {
  "meta": {
-  "examDate": "2026-10-25",
-  "konuBitis": "2026-10-05",
-  "examName": "2026 KPSS Ortaöğretim",
-  "basvuru": {
-   "start": "2026-08-27",
-   "end": "2026-09-08",
-   "gec": "2026-09-15"
-  },
-  "sonuc": "2026-11-19",
+  "examDate": "2028-10-22",
+  "konuBitis": "2028-10-02",
+  "examName": "2028 KPSS Ortaöğretim",
   "generatedAt": "2026-07-27T21:31:33+00:00"
  },
  "scoring": {
