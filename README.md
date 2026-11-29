@@ -1,6 +1,6 @@
 # KPSS Ortaöğretim Sınav Koçu
 
-2026 KPSS Ortaöğretim sınavına hazırlık için kişisel çalışma programı. Kurulum gerektirmeyen,
+2028 KPSS Ortaöğretim sınavına hazırlık için kişisel çalışma programı. Kurulum gerektirmeyen,
 telefonda uygulama gibi çalışan bir web uygulaması (PWA). Sunucu, hesap, internet bağlantısı
 gerekmez — tüm veri telefonun kendi tarayıcısında saklanır.
 
@@ -25,9 +25,8 @@ gerekmez — tüm veri telefonun kendi tarayıcısında saklanır.
 
 | | |
 |---|---|
-| Sınav tarihi | 25 Ekim 2026, Pazar, saat 10.15 |
-| Başvuru | 27 Ağustos – 8 Eylül 2026 (geç başvuru 15-16 Eylül) |
-| Sonuç | 19 Kasım 2026 |
+| Tahmini sınav tarihi ve saati | 22 Ekim 2028, Pazar, saat 10.15 |
+| Başvuru ve sonuç tarihleri | ÖSYM takvimi bekleniyor |
 | Soru dağılımı | Türkçe 30, Matematik 30, Tarih 27, Coğrafya 18, Vatandaşlık 9, Güncel 6 |
 | Süre | 120 soru / 130 dakika |
 | Puan türü | P94 (Genel Yetenek %50 + Genel Kültür %50) |
@@ -93,8 +92,8 @@ Playlist'lerden çekilen gerçek video süreleri üzerinden hesaplanır:
 | **Toplam** | **298** | **144.9 saat** |
 
 Varsayılan ayarlar: günde 5.5 saat, haftada 6 gün konu + Pazar yarım gün deneme, 1x video hızı,
-video süresinin 0.8 katı soru çözme. Buna göre 5 Ekim'e kadar 60 çalışma günü ve
-300 saat kapasite var; toplam iş yükü 261 saat, yani **%87 doluluk** — makul bir pay bırakıyor.
+video süresinin 0.8 katı soru çözme. Varsayılan konu bitişi 2 Ekim 2028.
+Uygulama kalan çalışma günlerini ve kapasiteyi açıldığı tarihe göre hesaplar.
 
 Ayarlar sekmesinden günlük süre, video hızı, soru oranı ve izin günü değiştirilebilir;
 program anında yeniden hesaplanır. Süre yetmiyorsa uygulama uyarır ve ne yapılması
@@ -141,6 +140,6 @@ tools/                  veri üretme, ikon üretme ve test scriptleri
 
 ## Kaynaklar
 
-- [ÖSYM 2026 sınav takvimi](https://osym.gov.tr/)
+- [ÖSYM sınav takvimi](https://osym.gov.tr/)
 - [KPSS konuları ve soru dağılımı](https://www.testyurdu.com/sinav/kpss/konular/)
 - [Ortaöğretim net–puan tablosu](https://www.osymli.com/kpss/kpss-ortaogretim-kac-net-kac-puan.html)

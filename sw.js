@@ -1,7 +1,7 @@
 /* Offline calisabilmesi icin basit uygulama kabugu onbellegi.
    Dosyalar guncellendiginde CACHE adindaki surumu artir. */
 
-const CACHE = 'kpss-koc-v1';
+const CACHE = 'kpss-koc-2028-v1';
 const ASSETS = [
   './',
   './index.html',
