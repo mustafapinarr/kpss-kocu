@@ -76,6 +76,18 @@ const Store = (() => {
     };
   }
 
+  function loadConfig(defaults, saved) {
+    const cfg = { ...defaults, ...saved };
+    if (cfg.examDate === '2026-10-25') {
+      // Eski dönemde seçilen konu bitişinin sınava uzaklığını koru.
+      if (cfg.konuBitis < cfg.examDate) {
+        cfg.konuBitis = Dates.add(defaults.examDate, Dates.diff(cfg.examDate, cfg.konuBitis));
+      }
+      cfg.examDate = defaults.examDate;
+    }
+    return cfg;
+  }
+
   function load() {
     try {
       const raw = localStorage.getItem(KEY);
@@ -86,7 +98,7 @@ const Store = (() => {
     // eksik alanlari tamamla (surum yukseltmelerinde bozulmasin)
     const base = fresh();
     s = { ...base, ...s };
-    s.config = { ...base.config, ...s.config };
+    s.config = loadConfig(base.config, s.config);
     D.subjects.forEach((sub) => {
       if (!s.watched[sub.key]) s.watched[sub.key] = base.watched[sub.key];
     });
@@ -230,7 +242,7 @@ const Store = (() => {
       s = obj;
       const base = fresh();
       s = { ...base, ...s };
-      s.config = { ...base.config, ...s.config };
+      s.config = loadConfig(base.config, s.config);
       save();
     },
     reset() { s = fresh(); save(); },

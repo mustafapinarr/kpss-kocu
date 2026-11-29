@@ -90,7 +90,7 @@ const Scheduler = (() => {
     const fits = totalWork <= capacity;
 
     const plan = [];
-    const guncelBaslangic = '2026-09-01';
+    const guncelBaslangic = cfg.examDate.slice(0, 4) + '-09-01';
 
     for (let i = 0; i < N; i++) {
       const date = days[i];
@@ -221,7 +221,7 @@ const Scheduler = (() => {
         items = [
           { label: 'Sadece bilgi kartları ve kendi hata defterin — yeni konu YOK', dk: 90 },
           { label: 'Sınav çantası: kimlik, 2 kalem, silgi, su, şeker', dk: 15 },
-          { label: 'Erken yat, uyku düzenini sınav saatine ayarla (10.15)', dk: 0 },
+          { label: 'Erken yat, uyku düzenini tahmini sınav saatine ayarla (10.15)', dk: 0 },
         ];
       } else if (j % 2 === 0) {
         items = [
